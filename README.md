@@ -7,7 +7,6 @@
   A Benchmark for Hierarchical Logical Consistency in Risk-of-Bias Assessment
 
   [![Project Page](https://img.shields.io/badge/Project-Page-315C73?style=flat-square)](https://bupt-reasoning-lab.github.io/LogiMed-RoB/)
-  [![Paper](https://img.shields.io/badge/Paper-PDF-B31B1B?style=flat-square)](assets/LogiMed-RoB.pdf)
   [![Python](https://img.shields.io/badge/Python-%E2%89%A53.10-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
   [![License: MIT](https://img.shields.io/badge/Code-MIT-2E8B57?style=flat-square)](LICENSE)
 </div>
