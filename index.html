@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#17384a" />
+  <meta name="description" content="LogiMed-RoB evaluates whether LLMs follow hierarchical medical expert logic in clinical risk-of-bias assessment." />
+  <meta property="og:title" content="LogiMed-RoB" />
+  <meta property="og:description" content="A benchmark for hierarchical logical consistency in risk-of-bias assessment." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://bupt-reasoning-lab.github.io/LogiMed-RoB/assets/benchmark-overview.png" />
+  <title>LogiMed-RoB · Medical Expert Logic Benchmark</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    <a class="brand" href="#top" aria-label="LogiMed-RoB home">
+      <img src="assets/logo.svg" alt="" />
+      <span>LogiMed-RoB</span>
+    </a>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#findings">Findings</a>
+      <a href="#citation">Citation</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <img class="hero-logo" src="assets/logo.svg" alt="LogiMed-RoB shield logo" />
+      <p class="eyebrow">Medical LLM Evaluation · Risk of Bias</p>
+      <h1>LogiMed-RoB</h1>
+      <p class="paper-title">Can LLMs Follow Medical Expert Logic?</p>
+      <p class="subtitle">A Benchmark for Hierarchical Logical Consistency in Risk-of-Bias Assessment</p>
+
+      <div class="authors" aria-label="Paper authors">
+        <span>Jiayu Huang<sup>1</sup></span>
+        <span>Zichen Tang<sup>1</sup></span>
+        <span>Qianhui Ling<sup>2</sup></span>
+        <span>Zemin Kuang<sup>3,*</sup></span>
+        <span>Haihong E<sup>1,*</sup></span>
+      </div>
+      <div class="affiliations">
+        <p><sup>1</sup> Beijing University of Posts and Telecommunications</p>
+        <p><sup>2</sup> Fuwai Hospital, Chinese Academy of Medical Sciences</p>
+        <p><sup>3</sup> Beijing Anzhen Hospital, Capital Medical University</p>
+        <p class="corresponding"><sup>*</sup> Corresponding authors</p>
+      </div>
+
+      <div class="hero-actions">
+        <a class="button button-primary" href="assets/LogiMed-RoB.pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6zM14 2v5h5M9 13h6M9 17h6M9 9h2"/></svg>
+          Paper
+        </a>
+        <a class="button button-secondary" href="https://github.com/BUPT-Reasoning-Lab/LogiMed-RoB">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.9-1.29 2.74-1.02 2.74-1.02.56 1.37.21 2.39.11 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          Code &amp; Data
+        </a>
+        <a class="button button-ghost" href="#citation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H7v6H3v-6a4 4 0 0 1 4-4Zm10 0h4v4h-4v6h-4v-6a4 4 0 0 1 4-4Z"/></svg>
+          Cite
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section abstract-section" id="overview">
+      <div class="section-heading">
+        <p class="section-kicker">Why this benchmark</p>
+        <h2>Correct answers can hide broken reasoning</h2>
+      </div>
+      <div class="abstract-grid">
+        <div class="abstract-copy">
+          <p class="lead">Evidence-based medicine requires an auditable chain from evidence to decision. Conventional medical benchmarks mainly score the final label, allowing a model to look correct while violating expert rules along the way.</p>
+          <p>LogiMed-RoB formalizes the Cochrane RoB 2.0 decision system as deterministic expert logic. Its Hierarchical Logical Consistency framework tests atomic branching, domain-level deduction, global aggregation, and evidential faithfulness.</p>
+        </div>
+        <div class="stat-grid" aria-label="Benchmark statistics">
+          <article class="stat-card">
+            <strong>860</strong>
+            <span>randomized controlled trials</span>
+          </article>
+          <article class="stat-card">
+            <strong>15,630</strong>
+            <span>structured queries</span>
+          </article>
+          <article class="stat-card">
+            <strong>4</strong>
+            <span>logical consistency dimensions</span>
+          </article>
+          <article class="stat-card">
+            <strong>10</strong>
+            <span>evaluated state-of-the-art LLMs</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section framework-section" id="benchmark">
+      <div class="section-heading">
+        <p class="section-kicker">Dual-track design</p>
+        <h2>From atomic decisions to evidence-grounded conclusions</h2>
+        <p>The paper benchmark separates internal logical alignment from textual grounding so each failure has a precise interpretation.</p>
+      </div>
+      <figure class="overview-figure">
+        <img src="assets/benchmark-overview.png" alt="Data curation for two benchmark tracks and four hierarchical logical consistency dimensions" />
+        <figcaption>LogiMed-RoB data curation and the Hierarchical Logical Consistency framework.</figcaption>
+      </figure>
+
+      <div class="track-grid">
+        <article class="track-card track-a">
+          <div class="track-label">Track A · RoB 2.0</div>
+          <h3>Hierarchical logic alignment</h3>
+          <div class="track-metrics">
+            <span><strong>201</strong> RCTs</span>
+            <span><strong>665</strong> items</span>
+            <span><strong>14,630</strong> queries</span>
+          </div>
+          <p>Audits conditional signaling questions, rule-derived domain judgments, and the worst-of aggregation principle.</p>
+        </article>
+        <article class="track-card track-b">
+          <div class="track-label">Track B · RoB 1.0</div>
+          <h3>Evidential faithfulness</h3>
+          <div class="track-metrics">
+            <span><strong>659</strong> RCTs</span>
+            <span><strong>1,000</strong> items</span>
+            <span><strong>1,000</strong> queries</span>
+          </div>
+          <p>Separates lucky label matches from grounded decisions and measures failures that persist despite high-quality evidence.</p>
+        </article>
+      </div>
+
+      <div class="dimension-grid">
+        <article><span>01</span><h3>Atomic</h3><p>Conditional branch validity</p></article>
+        <article><span>02</span><h3>Domain</h3><p>Neural–symbolic agreement</p></article>
+        <article><span>03</span><h3>Aggregation</h3><p>Worst-of rule compliance</p></article>
+        <article><span>04</span><h3>Evidence</h3><p>Grounding and deduction</p></article>
+      </div>
+    </section>
+
+    <section class="section findings-section" id="findings">
+      <div class="section-heading">
+        <p class="section-kicker">Results</p>
+        <h2>Structural fragility emerges across the reasoning chain</h2>
+        <p>Use the controls or arrow keys to explore the camera-ready figures.</p>
+      </div>
+
+      <div class="carousel" data-carousel tabindex="0" aria-label="Key paper figures">
+        <div class="carousel-viewport">
+          <figure class="slide is-active" data-slide>
+            <img src="assets/error-compounding.png" alt="Line chart comparing step-wise and complete consistency across models" />
+            <figcaption>
+              <strong>Error compounding.</strong>
+              High step-wise scores collapse when every decision in the chain must be correct.
+            </figcaption>
+          </figure>
+          <figure class="slide" data-slide hidden>
+            <img src="assets/domain-consistency.png" alt="Heatmap of logical fidelity by model and RoB 2.0 domain" />
+            <figcaption>
+              <strong>Domain-specific fragility.</strong>
+              Logical fidelity varies sharply across RoB 2.0 domains and model families.
+            </figcaption>
+          </figure>
+          <figure class="slide" data-slide hidden>
+            <img src="assets/evidence-decision-gap.png" alt="Bubble chart comparing blind guess and reasoning failure rates" />
+            <figcaption>
+              <strong>Evidence–decision decoupling.</strong>
+              Models may guess correctly with weak evidence or reason incorrectly from strong evidence.
+            </figcaption>
+          </figure>
+          <figure class="slide" data-slide hidden>
+            <img src="assets/tau-sensitivity.png" alt="Threshold sensitivity curves for evidential faithfulness metrics" />
+            <figcaption>
+              <strong>Threshold sensitivity.</strong>
+              BGR and RFR expose distinct failure modes across evidence-overlap thresholds.
+            </figcaption>
+          </figure>
+        </div>
+        <button class="carousel-arrow carousel-prev" type="button" data-prev aria-label="Previous figure">←</button>
+        <button class="carousel-arrow carousel-next" type="button" data-next aria-label="Next figure">→</button>
+        <div class="carousel-dots" role="group" aria-label="Choose a figure">
+          <button class="dot is-active" type="button" data-dot aria-label="Figure 1" aria-current="true"></button>
+          <button class="dot" type="button" data-dot aria-label="Figure 2"></button>
+          <button class="dot" type="button" data-dot aria-label="Figure 3"></button>
+          <button class="dot" type="button" data-dot aria-label="Figure 4"></button>
+        </div>
+      </div>
+
+      <div class="finding-callouts">
+        <article>
+          <span class="callout-value">98.88%</span>
+          <h3>Best atomic consistency</h3>
+          <p>Near-perfect local behavior still does not guarantee a valid full chain.</p>
+        </article>
+        <article>
+          <span class="callout-value">45.13%</span>
+          <h3>Best complete consistency</h3>
+          <p>The top model loses more than half its fully consistent assessments.</p>
+        </article>
+        <article>
+          <span class="callout-value">48.28%</span>
+          <h3>Blind Guess Rate</h3>
+          <p>Correct predictions can remain weakly grounded in retrieved evidence.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section citation-section" id="citation">
+      <div class="citation-card">
+        <div>
+          <p class="section-kicker">Reference</p>
+          <h2>Cite LogiMed-RoB</h2>
+          <p>If this benchmark supports your research, please cite the paper and link to the public repository.</p>
+        </div>
+        <div class="citation-code-wrap">
+          <button class="copy-button" type="button" data-copy>Copy BibTeX</button>
+          <pre><code id="bibtex">@misc{huang2026logimedrob,
+  title  = {Can LLMs Follow Medical Expert Logic? A Benchmark for
+            Hierarchical Logical Consistency in Risk-of-Bias Assessment},
+  author = {Huang, Jiayu and Tang, Zichen and Ling, Qianhui and
+            Kuang, Zemin and E, Haihong},
+  year   = {2026},
+  url    = {https://github.com/BUPT-Reasoning-Lab/LogiMed-RoB}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <img src="assets/logo.svg" alt="" />
+    <p>LogiMed-RoB · White-box logical verification for trustworthy medical LLMs</p>
+    <a href="https://github.com/BUPT-Reasoning-Lab/LogiMed-RoB">GitHub Repository</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

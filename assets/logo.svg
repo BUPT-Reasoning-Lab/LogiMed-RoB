@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">LogiMed-RoB</title>
+  <desc id="desc">A medical shield containing a hierarchical reasoning tree</desc>
+  <defs>
+    <linearGradient id="shield" x1="18" y1="12" x2="108" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#315c73"/>
+      <stop offset="1" stop-color="#17384a"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 7 111 24v35c0 29-18 51-47 63C35 110 17 88 17 59V24L64 7Z" fill="url(#shield)"/>
+  <path d="M64 16 102 30v29c0 23-13 41-38 53-25-12-38-30-38-53V30L64 16Z" fill="none" stroke="#dceaf0" stroke-width="3"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+    <path d="M64 37v18M64 55 43 72M64 55l21 17M43 72v17M85 72v17"/>
+  </g>
+  <g fill="#e4b95d" stroke="#fff" stroke-width="3">
+    <circle cx="64" cy="34" r="8"/>
+    <circle cx="43" cy="76" r="8"/>
+    <circle cx="85" cy="76" r="8"/>
+    <circle cx="43" cy="96" r="8"/>
+    <circle cx="85" cy="96" r="8"/>
+  </g>
+</svg>
