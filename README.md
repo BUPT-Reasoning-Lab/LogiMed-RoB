@@ -14,7 +14,7 @@
 
 ## Overview
 
-LogiMed-RoB evaluates whether large language models follow the hierarchical expert logic used in clinical Risk-of-Bias (RoB) assessment—not merely whether they predict the final label. The benchmark contains **860 randomized controlled trials (RCTs)** and **15,630 structured queries** across two complementary tracks.
+LogiMed-RoB evaluates whether large language models follow the hierarchical expert logic used in clinical Risk-of-Bias (RoB) assessment—not merely whether they predict the final label. The benchmark contains **860 randomized controlled trials (RCTs)** and **14,820 structured queries** across two complementary tracks.
 
 <p align="center">
   <img src="assets/benchmark-overview.png" alt="LogiMed-RoB data curation and hierarchical logical consistency framework" width="100%" />
@@ -35,8 +35,9 @@ The **Hierarchical Logical Consistency (HLC)** framework audits four reasoning l
 |---|---:|---:|
 | Primary focus | Hierarchical logic alignment | Evidential grounding |
 | RCTs | 201 | 659 |
-| Evaluation items | 665 | 1,000 |
-| Structured queries | 14,630 | 1,000 |
+| Evaluation items | 626 | 1,048 |
+| Structured queries | 13,772 | 1,048 |
+| Source allocation | Cochrane (467) + Figshare (159) | ROBIN (713) + RoBBR (335) |
 | Primary data files | `RCT_ROB2_final_dataset.json` | `ssr_dataset_merged.json` |
 
 Gold labels originate from established RoB resources and are checked by medical experts. See the paper for the complete collection, annotation, and quality-control protocol.
