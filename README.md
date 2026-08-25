@@ -7,6 +7,7 @@
   A Benchmark for Hierarchical Logical Consistency in Risk-of-Bias Assessment
 
   [![Project Page](https://img.shields.io/badge/Project-Page-315C73?style=flat-square)](https://bupt-reasoning-lab.github.io/LogiMed-RoB/)
+  [![Hugging Face Dataset](https://img.shields.io/badge/Hugging%20Face-Dataset-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/BUPT-Reasoning-Lab/LogiMed-RoB)
   [![Python](https://img.shields.io/badge/Python-%E2%89%A53.10-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
   [![License: MIT](https://img.shields.io/badge/Code-MIT-2E8B57?style=flat-square)](LICENSE)
 </div>
@@ -40,6 +41,8 @@ The **Hierarchical Logical Consistency (HLC)** framework audits four reasoning l
 | Primary data files | `RCT_ROB2_final_dataset.json` | `ssr_dataset_merged.json` |
 
 Gold labels originate from established RoB resources and are checked by medical experts. See the paper for the complete collection, annotation, and quality-control protocol.
+
+The released benchmark is available on [Hugging Face](https://huggingface.co/datasets/BUPT-Reasoning-Lab/LogiMed-RoB).
 
 ## Key findings
 
