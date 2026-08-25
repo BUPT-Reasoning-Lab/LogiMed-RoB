@@ -295,6 +295,16 @@ sup {
   background: rgba(255, 255, 255, 0.08);
 }
 
+.button-accept {
+  background: #c62828;
+  color: var(--white);
+  cursor: default;
+}
+
+.button-accept:hover {
+  transform: none;
+}
+
 .section {
   width: min(100% - 2.5rem, 1160px);
   margin: 0 auto;
