@@ -3,7 +3,7 @@
 """
 绘制 Domain Consistency 热力图。
 
-行：8 个模型；列：Domain (LF) 的 D1–D5（RoB 2.0 各域 Logical Fidelity）。
+行：10 个模型；列：Domain (LF) 的 D1–D5（RoB 2.0 各域 Logical Fidelity）。
 直观凸显「测量与报告选择等某些域是一致性瓶颈」——多模型在 D2/D3/D4/D5 等域偏低。
 
 数据来源：Main Performance on NSLC Metrics 表中 Domain (LF) 列。
@@ -28,7 +28,7 @@ BLUE_ORANGE_CMAP = mcolors.LinearSegmentedColormap.from_list(
 )
 
 # Domain (LF): Logical Fidelity per RoB 2.0 domain (D1--D5)，与主表一致
-# 行顺序：Closed-source 4 个 + Open-source 4 个
+# 行顺序：Proprietary 4 个 + Open-weight 6 个
 DOMAIN_LF_DATA = [
     # (model_display_name, D1, D2, D3, D4, D5)
     ("GPT 5.1", 80.67, 48.24, 81.15, 95.84, 87.38),
@@ -39,6 +39,8 @@ DOMAIN_LF_DATA = [
     ("Llama 3.3 70B", 90.87, 22.72, 45.76, 63.84, 77.32),
     ("Qwen3 32B", 88.14, 49.28, 40.96, 30.00, 48.48),
     ("Llama 4 Maverick", 92.08, 47.33, 19.03, 72.37, 76.94),
+    ("Baichuan M2", 82.88, 41.60, 49.92, 64.74, 45.44),
+    ("Baichuan M3", 89.82, 35.26, 84.39, 89.46, 63.86),
 ]
 
 DOMAIN_LABELS = ["D1", "D2", "D3", "D4", "D5"]
@@ -54,7 +56,7 @@ def plot_domain_heatmap(
     annot_fontsize: float = 9,
 ) -> None:
     models = [row[0] for row in DOMAIN_LF_DATA]
-    data = np.array([row[1:6] for row in DOMAIN_LF_DATA])  # (8, 5)
+    data = np.array([row[1:6] for row in DOMAIN_LF_DATA])  # (10, 5)
     n_rows, n_cols = data.shape
 
     fig, ax = plt.subplots(figsize=figsize, dpi=dpi)
