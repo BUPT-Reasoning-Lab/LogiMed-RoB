@@ -205,7 +205,7 @@ def parse_log_text(text: str) -> List[Tuple[float, float, float, float, float, f
 def plot_tau_curve(
     rows: List[Tuple[float, float, float, float, float, float, float, float, float, float]],
     output_path: Path,
-    title: str = "Evidence strength (tau) vs rates",
+    title: str = "Evidence strength (tau) vs. rates",
 ) -> None:
     """绘制 tau 曲线图：盲猜率、推理错误率（含置信区间）。不绘制推理正确率。"""
     if not rows:
@@ -246,7 +246,7 @@ def plot_tau_curve(
 def plot_tau_curves_grid(
     model_rows: Dict[str, List[Tuple[float, float, float, float, float, float, float, float, float, float]]],
     output_path: Path,
-    title: str = "Threshold Sensitivity Analysis (BGR Joint vs RFR)",
+    title: str = "Threshold Sensitivity Analysis (BGR Joint vs. RFR)",
 ) -> None:
     """多模型合并大图：2x5 子图，一行 5 个，只在图层级标注一次坐标轴说明和图例。"""
     # 过滤掉没有数据的模型，保持插入顺序
@@ -348,7 +348,7 @@ def main() -> int:
         if not out_path.is_absolute():
             out_path = project_root / out_path
         display_name = MODEL_DISPLAY_NAMES.get(model_name, model_name)
-        title = args.title or f"Evidence strength (tau) vs rates - {display_name}"
+        title = args.title or f"Evidence strength (tau) vs. rates - {display_name}"
         plot_tau_curve(rows, out_path, title=title)
         return 0
 
