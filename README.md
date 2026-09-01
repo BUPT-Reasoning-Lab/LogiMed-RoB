@@ -152,11 +152,19 @@ LogiMed-RoB/
 
 - Jiayu Huang — Beijing University of Posts and Telecommunications
 - Zichen Tang — Beijing University of Posts and Telecommunications
-- Qianhui Ling — Fuwai Hospital, Chinese Academy of Medical Sciences
+- Qianhui Ling — Beijing Anzhen Hospital, Capital Medical University
 - Zemin Kuang — Beijing Anzhen Hospital, Capital Medical University
 - Haihong E — Beijing University of Posts and Telecommunications
 
 Corresponding authors: Zemin Kuang (`kzmkk@foxmail.com`) and Haihong E (`ehaihong@bupt.edu.cn`).
+
+## AI Assistant Disclosure
+
+In accordance with the ACL Rolling Review (ARR) Responsible NLP Checklist (item E1), we disclose the following use of AI assistants in the development of this benchmark:
+
+- **Code development**: AI assistants (GitHub Copilot, Claude) were used for boilerplate code generation, debugging assistance, and documentation formatting. All AI-generated code was reviewed and verified by human authors.
+- **Data annotation**: **Zero AI-generated pseudo-labels were used** in the construction of LogiMed-RoB. All gold-standard labels in Track A derive from Cochrane systematic reviews and peer-reviewed publications, validated by licensed physicians on the author team. All Track B labels derive from the original ROBIN and RoBBR human annotations, with 20% manually re-verified by medical annotators.
+- **Paper writing**: AI assistants were used for grammar checking and phrasing suggestions. All scientific content, experimental design, analysis, and conclusions are the original work of the authors.
 
 ## Citation
 
